@@ -13,7 +13,7 @@
 :root{
   --paper:#F4F5F1; --card:#FFFFFF; --ink:#17212B; --ink2:#4B5762; --line:#D8DCD4;
   --panel:#1C2731; --panel2:#263440; --rail:#8E979D;
-  --yellow:#F5B800; --yellow-d:#D99F00;
+  --yellow:#D0202A; --yellow-d:#A9171F; --zluta:#F5B800;
   --faze:#7A4A2B; --nula:#2F6FB5; --zem:#4E9A3A;
   --fd:"Archivo","Arial Narrow",Arial,sans-serif; --fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --w:1160px;
@@ -38,7 +38,7 @@ a{color:inherit}
 .nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:.98rem}
 .nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover{border-color:var(--yellow)}
-.tel{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);font-weight:700;text-decoration:none;padding:11px 18px;border-radius:8px;white-space:nowrap;transition:background .15s}
+.tel{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#fff;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:8px;white-space:nowrap;transition:background .15s}
 .tel:hover{background:var(--yellow-d)}
 .tel svg{width:17px;height:17px}
 @media (max-width:860px){.nav{display:none}.top .tel{margin-left:auto}}
@@ -48,7 +48,7 @@ a{color:inherit}
 .vodice i{display:block}
 .vodice i:nth-child(1){background:var(--faze)}
 .vodice i:nth-child(2){background:var(--nula)}
-.vodice i:nth-child(3){background:repeating-linear-gradient(90deg,var(--zem) 0 18px,var(--yellow) 18px 30px)}
+.vodice i:nth-child(3){background:repeating-linear-gradient(90deg,var(--zem) 0 18px,var(--zluta) 18px 30px)}
 
 /* úvod */
 .hero{padding-block:clamp(40px,6vw,84px) clamp(44px,6vw,88px)}
@@ -59,8 +59,8 @@ a{color:inherit}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;text-decoration:none;padding:15px 24px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
 .btn:hover{background:var(--ink);color:#fff}
-.btn.y{background:var(--yellow);border-color:var(--yellow)}
-.btn.y:hover{background:var(--yellow-d);border-color:var(--yellow-d);color:var(--ink)}
+.btn.y{background:var(--yellow);border-color:var(--yellow);color:#fff}
+.btn.y:hover{background:var(--yellow-d);border-color:var(--yellow-d);color:#fff}
 .fakta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:.97rem;color:var(--ink2)}
 .fakta b{color:var(--ink)}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
@@ -80,7 +80,7 @@ a{color:inherit}
 .jistic[aria-pressed="true"] .led{background:#3FCB5B;box-shadow:0 0 0 3px rgba(63,203,91,.25)}
 .jistic .cis{font-family:var(--fm);font-size:.7rem;color:#28323A}
 .displej{margin-top:16px;background:#111920;border-radius:8px;padding:18px 18px 20px;min-height:178px}
-.displej .okruh{font-family:var(--fm);font-size:.76rem;color:var(--yellow)}
+.displej .okruh{font-family:var(--fm);font-size:.76rem;color:#FF7B7B}
 .displej h3{margin:6px 0 8px;font-size:1.35rem;font-stretch:112%;font-weight:700;line-height:1.15;color:#fff}
 .displej p{margin:0;color:#B9C6D0;font-size:1rem}
 .hero .rozv .displej p{margin:0;color:#B9C6D0;font-size:1rem;max-width:none}
@@ -115,6 +115,12 @@ section{padding-block:clamp(52px,7vw,96px)}
 .kroky h3{margin:6px 0 6px;font-size:1.15rem;font-stretch:110%}
 .kroky p{margin:0;color:var(--ink2);font-size:.98rem}
 .kroky li:nth-child(1){border-color:var(--faze)}.kroky li:nth-child(2){border-color:var(--nula)}.kroky li:nth-child(3){border-color:var(--zem)}.kroky li:nth-child(4){border-color:var(--yellow)}
+.ceny{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.ceny article{border-top:3px solid var(--yellow);padding-top:16px}
+.ceny h3{margin:0 0 6px;font-size:1.15rem;font-stretch:110%}
+.ceny p{margin:0;color:var(--ink2);font-size:.98rem}
+.ceny .jak{display:block;font-family:var(--fm);font-size:.8rem;color:var(--ink2);margin-bottom:8px}
+@media (max-width:860px){.ceny{grid-template-columns:1fr}}
 @media (max-width:860px){.kroky{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.kroky{grid-template-columns:1fr}}
 
@@ -150,7 +156,7 @@ footer a{color:#DDE3E8}
 .volat{display:none}
 @media (max-width:700px){
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-  .volat{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--yellow);color:var(--ink);font-weight:800;justify-content:center;align-items:center;gap:10px;text-decoration:none;padding:17px 16px calc(17px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+  .volat{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--yellow);color:#fff;font-weight:800;justify-content:center;align-items:center;gap:10px;text-decoration:none;padding:17px 16px calc(17px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.18)}
   .volat svg{width:19px;height:19px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -162,11 +168,11 @@ footer a{color:#DDE3E8}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Elektro Dudák, úvod">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17212B"/><path d="M18.5 4 8 18h6.5L13 28l11-14.5h-6.8z" fill="#F5B800"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#D0202A"/><path d="M18.5 4 8 18h6.5L13 28l11-14.5h-6.8z" fill="#fff"/></svg>
       Elektro Dudák
     </a>
     <nav class="nav" aria-label="Hlavní">
-      <a href="#sluzby">Služby</a><a href="#revize">Revize</a><a href="#postup">Jak to probíhá</a><a href="#onas">O nás</a><a href="#kontakt">Kontakt</a>
+      <a href="#sluzby">Služby</a><a href="#revize">Revize</a><a href="#postup">Jak to probíhá</a><a href="#ceny">Ceny</a><a href="#onas">O nás</a><a href="#kontakt">Kontakt</a>
     </nav>
     <a class="tel" href="tel:+420603744093"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>603 744 093</a>
   </div>
@@ -244,6 +250,18 @@ footer a{color:#DDE3E8}
       <li><h3>Řekneme cenu</h3><p>Rozsah i cenu znáte dřív, než začneme. Bez vašeho souhlasu nic neděláme.</p></li>
       <li><h3>Uděláme práci</h3><p>Uklidíme po sobě a ukážeme vám, co jsme udělali. K instalaci dostanete revizní zprávu.</p></li>
     </ol>
+  </div>
+</section>
+
+<section id="ceny">
+  <div class="wrap">
+    <h2 class="h2">Kolik to stojí</h2>
+    <p class="pod">Každá zakázka je jiná, proto cenu říkáme vždy předem a podle toho, o jakou práci jde.</p>
+    <div class="ceny">
+      <article><span class="jak">hodinová sazba</span><h3>Drobné opravy v domácnosti</h3><p>Výměna zásuvky, vypínače nebo jističe a hledání poruchy účtujeme podle času stráveného na místě.</p></article>
+      <article><span class="jak">pevná cena</span><h3>Revize bytu</h3><p>Cenu určuje velikost bytu. Řekneme vám ji do telefonu ještě před tím, než přijedeme.</p></article>
+      <article><span class="jak">cenová nabídka</span><h3>Rekonstrukce, novostavby a SVJ</h3><p>U větších zakázek a revizí celých domů připravíme nabídku podle rozsahu prací. Je zdarma a k ničemu vás nezavazuje.</p></article>
+    </div>
   </div>
 </section>
 
