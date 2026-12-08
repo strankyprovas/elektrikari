@@ -70,7 +70,7 @@ a{color:inherit}
 .rozv{background:var(--panel);color:#E8EDF1;border-radius:14px;padding:22px 22px 24px;box-shadow:0 30px 60px -28px rgba(23,33,43,.55),inset 0 0 0 1px rgba(255,255,255,.06)}
 .rozv-hl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--fm);font-size:.78rem;color:#9FB0BD;margin-bottom:16px}
 .rozv-hl span:first-child{color:#E8EDF1}
-.lista{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:14px 10px;background:var(--panel2);border-radius:8px}
+.lista{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:7px;padding:14px 10px;background:var(--panel2);border-radius:8px}
 .lista::before{content:"";position:absolute;left:0;right:0;top:50%;height:16px;transform:translateY(-50%);background:linear-gradient(#A9B2B8,#7C868D);opacity:.5}
 .jistic{position:relative;z-index:1;appearance:none;border:0;font:inherit;color:inherit;cursor:pointer;background:#EDEFEA;border-radius:5px;padding:8px 4px 10px;display:grid;justify-items:center;gap:7px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .jistic .typ{font-family:var(--fm);font-size:.68rem;color:#59646D}
@@ -207,7 +207,6 @@ footer a{color:#DDE3E8}
         <button class="jistic" type="button" aria-pressed="false" data-i="4"><span class="typ">C25</span><span class="okno"><span class="packa"></span></span><span class="led"></span><span class="cis">5</span></button>
         <button class="jistic" type="button" aria-pressed="false" data-i="5"><span class="typ">B16</span><span class="okno"><span class="packa"></span></span><span class="led"></span><span class="cis">6</span></button>
         <button class="jistic" type="button" aria-pressed="false" data-i="6"><span class="typ">B6</span><span class="okno"><span class="packa"></span></span><span class="led"></span><span class="cis">7</span></button>
-        <button class="jistic" type="button" aria-pressed="false" data-i="7"><span class="typ">B10</span><span class="okno"><span class="packa"></span></span><span class="led"></span><span class="cis">8</span></button>
       </div>
       <div class="displej" aria-live="polite">
         <div class="okruh" id="d-okruh"></div>
@@ -339,7 +338,7 @@ const jistice=[...document.querySelectorAll('.jistic')];
 const okruh=document.getElementById('d-okruh'),nazev=document.getElementById('d-nazev'),text=document.getElementById('d-text');
 function zapni(i){
   jistice.forEach((j,k)=>j.setAttribute('aria-pressed',k===i?'true':'false'));
-  okruh.textContent='Okruh '+(i+1)+' z '+SLUZBY.length;
+  okruh.textContent='Okruh '+(i+1)+' ze '+jistice.length;
   nazev.textContent=SLUZBY[i].n; text.textContent=SLUZBY[i].t;
 }
 jistice.forEach((j,i)=>{j.setAttribute('aria-label',SLUZBY[i].n);j.addEventListener('click',()=>zapni(i));});
@@ -347,7 +346,7 @@ zapni(0);
 const seznam=document.getElementById('seznam');
 SLUZBY.forEach((s,i)=>{
   const d=document.createElement('article');d.className='sl';
-  const o=document.createElement('div');o.className='o';o.textContent='Okruh '+(i+1);
+  const o=document.createElement('div');o.className='o';o.textContent=i<jistice.length?'Okruh '+(i+1):'Další služba';
   const h=document.createElement('h3');h.textContent=s.n;
   const p=document.createElement('p');p.textContent=s.t;
   d.append(o,h,p);seznam.append(d);
