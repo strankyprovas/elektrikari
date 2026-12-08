@@ -34,14 +34,15 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20;background:rgba(244,245,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.2rem;letter-spacing:-.01em}
-.brand svg{width:30px;height:30px;flex:0 0 auto}
-.nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:.98rem}
+.brand img{height:52px;width:auto;display:block;border-radius:4px}
+@media (max-width:700px){.brand img{height:40px}}
+.nav{display:flex;gap:20px;margin-left:auto;font-weight:500;font-size:.98rem}
 .nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-.nav a:hover{border-color:var(--yellow)}
+.nav a:hover,.nav a.aktivni{border-color:var(--yellow)}
 .tel{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#fff;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:8px;white-space:nowrap;transition:background .15s}
 .tel:hover{background:var(--yellow-d)}
 .tel svg{width:17px;height:17px}
-@media (max-width:860px){.nav{display:none}.top .tel{margin-left:auto}}
+@media (max-width:1180px){.nav{display:none}.top .tel{margin-left:auto}}
 
 /* tři vodiče: fáze, nula, ochranný */
 .vodice{display:grid;grid-template-rows:repeat(3,3px);gap:3px;padding-block:0}
@@ -69,7 +70,7 @@ a{color:inherit}
 .rozv{background:var(--panel);color:#E8EDF1;border-radius:14px;padding:22px 22px 24px;box-shadow:0 30px 60px -28px rgba(23,33,43,.55),inset 0 0 0 1px rgba(255,255,255,.06)}
 .rozv-hl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--fm);font-size:.78rem;color:#9FB0BD;margin-bottom:16px}
 .rozv-hl span:first-child{color:#E8EDF1}
-.lista{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:14px 10px;background:var(--panel2);border-radius:8px}
+.lista{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:14px 10px;background:var(--panel2);border-radius:8px}
 .lista::before{content:"";position:absolute;left:0;right:0;top:50%;height:16px;transform:translateY(-50%);background:linear-gradient(#A9B2B8,#7C868D);opacity:.5}
 .jistic{position:relative;z-index:1;appearance:none;border:0;font:inherit;color:inherit;cursor:pointer;background:#EDEFEA;border-radius:5px;padding:8px 4px 10px;display:grid;justify-items:center;gap:7px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .jistic .typ{font-family:var(--fm);font-size:.68rem;color:#59646D}
@@ -85,7 +86,7 @@ a{color:inherit}
 .displej p{margin:0;color:#B9C6D0;font-size:1rem}
 .hero .rozv .displej p{margin:0;color:#B9C6D0;font-size:1rem;max-width:none}
 .hero .rozv .rozv-pozn{margin:12px 2px 0;font-size:.86rem;color:#9FB0BD;max-width:none}
-@media (max-width:420px){.lista{gap:5px;padding:12px 6px}.jistic .okno{width:18px}}
+@media (max-width:420px){.lista{gap:4px;padding:12px 5px}.jistic{padding:8px 2px 10px}.jistic .okno{width:16px}.jistic .typ{font-size:.58rem}}
 
 /* sekce */
 section{padding-block:clamp(52px,7vw,96px)}
@@ -93,41 +94,41 @@ section{padding-block:clamp(52px,7vw,96px)}
 .pod{color:var(--ink2);max-width:38em;margin:0 0 38px;font-size:1.08rem}
 .bila{background:var(--card);border-block:1px solid var(--line)}
 
-.sluzby{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.sluzby{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .sl{padding:26px 24px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
 .sl .o{font-family:var(--fm);font-size:.76rem;color:var(--ink2)}
 .sl h3{margin:8px 0 8px;font-size:1.22rem;font-stretch:110%;font-weight:700;line-height:1.2}
 .sl p{margin:0;color:var(--ink2);font-size:.99rem}
-@media (max-width:900px){.sluzby{grid-template-columns:1fr 1fr}}
+@media (max-width:1000px){.sluzby{grid-template-columns:1fr 1fr}}
 @media (max-width:580px){.sluzby{grid-template-columns:1fr}}
 
 .revize .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:start}
 .kdy{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .kdy li{display:grid;grid-template-columns:14px 1fr;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
-.kdy li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--zem);transform:translateY(1px)}
+.kdy li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yellow);transform:translateY(1px)}
 .kdy b{display:block;font-weight:700}
 .kdy span{color:var(--ink2);font-size:.98rem}
 @media (max-width:860px){.revize .wrap{grid-template-columns:1fr}}
 
-.kroky{counter-reset:k;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;list-style:none;margin:0;padding:0}
+.kroky{counter-reset:k;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;margin:0;padding:0}
 .kroky li{counter-increment:k;border-top:3px solid var(--ink);padding-top:16px}
 .kroky li::before{content:counter(k);font-family:var(--fm);font-size:.9rem;color:var(--ink2)}
 .kroky h3{margin:6px 0 6px;font-size:1.15rem;font-stretch:110%}
 .kroky p{margin:0;color:var(--ink2);font-size:.98rem}
-.kroky li:nth-child(1){border-color:var(--faze)}.kroky li:nth-child(2){border-color:var(--nula)}.kroky li:nth-child(3){border-color:var(--zem)}.kroky li:nth-child(4){border-color:var(--yellow)}
+.kroky li:nth-child(1){border-color:var(--faze)}.kroky li:nth-child(2){border-color:var(--nula)}.kroky li:nth-child(3){border-color:var(--yellow)}
 .ceny{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
 .ceny article{border-top:3px solid var(--yellow);padding-top:16px}
 .ceny h3{margin:0 0 6px;font-size:1.15rem;font-stretch:110%}
 .ceny p{margin:0;color:var(--ink2);font-size:.98rem}
 .ceny .jak{display:block;font-family:var(--fm);font-size:.8rem;color:var(--ink2);margin-bottom:8px}
 @media (max-width:860px){.ceny{grid-template-columns:1fr}}
-@media (max-width:860px){.kroky{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.kroky{grid-template-columns:1fr}}
+@media (max-width:700px){.kroky{grid-template-columns:1fr}}
 
 .onas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
 .rok{font-size:clamp(6rem,17vw,13rem);font-weight:800;font-stretch:125%;line-height:.8;letter-spacing:-.04em;color:var(--ink);margin:0}
 .rok small{display:block;font-size:1.05rem;font-weight:500;font-stretch:100%;letter-spacing:0;line-height:1.4;color:var(--ink2);margin-top:22px;max-width:22em}
 .onas p{color:var(--ink2);margin:0 0 16px}
+.mapa{height:clamp(300px,46vw,460px);border-radius:10px;border:1px solid var(--line);overflow:hidden;background:#E8ECE9;z-index:0}
 .obl{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
 .obl li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.93rem}
 @media (max-width:860px){.onas .wrap{grid-template-columns:1fr}}
@@ -161,6 +162,7 @@ footer a{color:#DDE3E8}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
 <div class="demo"><b>Ukázka webu pro Elektro Dudák</b> od StránkyProVás. Texty, fotky i ceny doladíme podle vás.</div>
@@ -168,11 +170,10 @@ footer a{color:#DDE3E8}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Elektro Dudák, úvod">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#D0202A"/><path d="M18.5 4 8 18h6.5L13 28l11-14.5h-6.8z" fill="#fff"/></svg>
-      Elektro Dudák
+      <img src="logo.jpg" alt="Elektro Dudák. Montáže, revize, opravy elektroinstalací" width="700" height="206">
     </a>
     <nav class="nav" aria-label="Hlavní">
-      <a href="#sluzby">Služby</a><a href="#revize">Revize</a><a href="#postup">Jak to probíhá</a><a href="#ceny">Ceny</a><a href="#onas">O nás</a><a href="#kontakt">Kontakt</a>
+      <a href="#sluzby">Služby</a><a href="#revize">Revize</a><a href="#postup">Jak to probíhá</a><a href="#ceny">Ceny</a><a href="#onas">O nás</a><a href="#kde">Kde pracujeme</a><a href="#kontakt">Kontakt</a>
     </nav>
     <a class="tel" href="tel:+420603744093"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>603 744 093</a>
   </div>
@@ -184,7 +185,7 @@ footer a{color:#DDE3E8}
   <div class="wrap">
     <div>
       <h1>Elektrikář v&nbsp;Plzni od roku 1992<small>Elektroinstalace, opravy a revize pro domácnosti, bytové domy i firmy.</small></h1>
-      <p>Přijedeme, podíváme se, řekneme cenu předem a práci odevzdáme tak, jak má být. Od jedné zásuvky po rozvody v celém domě.</p>
+      <p>Přijedeme, podíváme se a práci odevzdáme tak, jak má být. Od jedné zásuvky po rozvody v celém domě.</p>
       <div class="cta">
         <a class="btn y" href="#kontakt">Poptat práci</a>
         <a class="btn" href="tel:+420603744093">Zavolat 603 744 093</a>
@@ -192,7 +193,7 @@ footer a{color:#DDE3E8}
       <div class="fakta">
         <span><b>Přes 30 let</b> v oboru</span>
         <span><b>Montáž, opravy i revize</b> od jedné firmy</span>
-        <span><b>Plzeň</b> a okolí</span>
+        <span><b>Plzeň</b> a okolí do 30 km</span>
       </div>
     </div>
 
@@ -205,6 +206,8 @@ footer a{color:#DDE3E8}
         <button class="jistic" type="button" aria-pressed="false" data-i="3"><span class="typ">B10</span><span class="okno"><span class="packa"></span></span><span class="led"></span><span class="cis">4</span></button>
         <button class="jistic" type="button" aria-pressed="false" data-i="4"><span class="typ">C25</span><span class="okno"><span class="packa"></span></span><span class="led"></span><span class="cis">5</span></button>
         <button class="jistic" type="button" aria-pressed="false" data-i="5"><span class="typ">B16</span><span class="okno"><span class="packa"></span></span><span class="led"></span><span class="cis">6</span></button>
+        <button class="jistic" type="button" aria-pressed="false" data-i="6"><span class="typ">B6</span><span class="okno"><span class="packa"></span></span><span class="led"></span><span class="cis">7</span></button>
+        <button class="jistic" type="button" aria-pressed="false" data-i="7"><span class="typ">B10</span><span class="okno"><span class="packa"></span></span><span class="led"></span><span class="cis">8</span></button>
       </div>
       <div class="displej" aria-live="polite">
         <div class="okruh" id="d-okruh"></div>
@@ -219,7 +222,7 @@ footer a{color:#DDE3E8}
 <section class="bila" id="sluzby">
   <div class="wrap">
     <h2 class="h2">S čím vám pomůžeme</h2>
-    <p class="pod">Děláme běžné opravy v bytě i větší zakázky. Když si nejste jistí, co přesně potřebujete, zavolejte a probereme to.</p>
+    <p class="pod">Pro domácnosti, bytové domy i firmy. Když si nejste jistí, co přesně potřebujete, zavolejte a probereme to.</p>
     <div class="sluzby" id="seznam"></div>
   </div>
 </section>
@@ -234,8 +237,8 @@ footer a{color:#DDE3E8}
     <ul class="kdy">
       <li><div><b>Nová nebo rekonstruovaná elektroinstalace</b><span>Výchozí revize před uvedením do provozu a ke kolaudaci.</span></div></li>
       <li><div><b>Pronájem bytu nebo provozovny</b><span>Doklad o bezpečném stavu pro majitele i nájemníka.</span></div></li>
-      <li><div><b>Požadavek pojišťovny nebo úřadu</b><span>Zprávu vystavíme tak, aby ji uznali.</span></div></li>
-      <li><div><b>Pravidelné revize ve firmách a bytových domech</b><span>Ohlídáme termíny a přijedeme, když je čas na další.</span></div></li>
+      <li><div><b>Požadavek pojišťovny nebo úřadu</b><span>Zprávu vystavíme.</span></div></li>
+      <li><div><b>Pravidelné revize ve firmách a bytových domech</b><span>Ohlídáme termíny a přijedeme, když je čas na další opakovanou revizi.</span></div></li>
     </ul>
   </div>
 </section>
@@ -243,12 +246,11 @@ footer a{color:#DDE3E8}
 <section class="bila" id="postup">
   <div class="wrap">
     <h2 class="h2">Jak to probíhá</h2>
-    <p class="pod">Čtyři kroky od prvního telefonátu po hotovou práci.</p>
+    <p class="pod">Tři kroky od prvního telefonátu po hotovou práci.</p>
     <ol class="kroky">
       <li><h3>Zavoláte nebo napíšete</h3><p>Řeknete, co vás trápí. Poruchu často odhadneme už po telefonu.</p></li>
-      <li><h3>Přijedeme se podívat</h3><p>Na místě zjistíme stav a navrhneme, jak to udělat rozumně.</p></li>
-      <li><h3>Řekneme cenu</h3><p>Rozsah i cenu znáte dřív, než začneme. Bez vašeho souhlasu nic neděláme.</p></li>
-      <li><h3>Uděláme práci</h3><p>Uklidíme po sobě a ukážeme vám, co jsme udělali. K instalaci dostanete revizní zprávu.</p></li>
+      <li><h3>Přijedeme se podívat</h3><p>Na místě zjistíme stav a navrhneme, jak to udělat rozumně. Bez vašeho souhlasu nic neděláme.</p></li>
+      <li><h3>Uděláme práci</h3><p>Uklidíme po sobě a ukážeme vám, co jsme udělali.</p></li>
     </ol>
   </div>
 </section>
@@ -256,9 +258,9 @@ footer a{color:#DDE3E8}
 <section id="ceny">
   <div class="wrap">
     <h2 class="h2">Kolik to stojí</h2>
-    <p class="pod">Každá zakázka je jiná, proto cenu říkáme vždy předem a podle toho, o jakou práci jde.</p>
+    <p class="pod">Každá zakázka je jiná.</p>
     <div class="ceny">
-      <article><span class="jak">hodinová sazba</span><h3>Drobné opravy v domácnosti</h3><p>Výměna zásuvky, vypínače nebo jističe a hledání poruchy účtujeme podle času stráveného na místě.</p></article>
+      <article><span class="jak">hodinová sazba</span><h3>Drobné opravy v domácnosti</h3><p>Výměna zásuvky, vypínače nebo jističe a hledání poruchy účtujeme podle času stráveného u zákazníka.</p></article>
       <article><span class="jak">pevná cena</span><h3>Revize bytu</h3><p>Cenu určuje velikost bytu. Řekneme vám ji do telefonu ještě před tím, než přijedeme.</p></article>
       <article><span class="jak">cenová nabídka</span><h3>Rekonstrukce, novostavby a SVJ</h3><p>U větších zakázek a revizí celých domů připravíme nabídku podle rozsahu prací. Je zdarma a k ničemu vás nezavazuje.</p></article>
     </div>
@@ -269,13 +271,18 @@ footer a{color:#DDE3E8}
   <div class="wrap">
     <p class="rok">1992<small>Od tohoto roku se v Plzni staráme o elektřinu. Stejné jméno, stejná adresa.</small></p>
     <div>
-      <h2 class="h2">Rodinná firma ze Sukovy ulice</h2>
+      <h2 class="h2">Rodinná firma ze Sukovy ulice v&nbsp;Plzni</h2>
       <p>Elektro Dudák najdete na Jižním Předměstí. Za tu dobu jsme zapojili novostavby, vyměnili staré hliníkové rozvody v panelácích i opravili spoustu drobností, se kterými si lidé nevěděli rady.</p>
       <p>Zakládáme si na tom, že přijedeme, kdy slíbíme, a že zákazník ví, za co platí.</p>
-      <ul class="obl" aria-label="Kde pracujeme">
-        <li>Jižní Předměstí</li><li>Bory</li><li>Slovany</li><li>Doubravka</li><li>Lochotín</li><li>Bolevec</li><li>Skvrňany</li><li>Černice</li><li>okolí Plzně</li>
-      </ul>
     </div>
+  </div>
+</section>
+
+<section class="bila" id="kde">
+  <div class="wrap">
+    <h2 class="h2">Kde pracujeme</h2>
+    <p class="pod">Jezdíme po celé Plzni a do 30 km od ní. Když bydlíte kousek za hranicí, zavolejte, domluvíme se.</p>
+    <div id="mapa" class="mapa" role="img" aria-label="Mapa Plzně s vyznačeným okruhem 30 kilometrů, ve kterém pracujeme"></div>
   </div>
 </section>
 
@@ -287,6 +294,8 @@ footer a{color:#DDE3E8}
       <dl class="udaje">
         <div><dt>Telefon</dt><dd><a href="tel:+420603744093">+420 603 744 093</a></dd></div>
         <div><dt>E-mail</dt><dd><a href="mailto:elektrodudak@volny.cz">elektrodudak@volny.cz</a></dd></div>
+        <div><dt>Na telefonu</dt><dd>Po–Pá 7:00–17:00</dd></div>
+        <div><dt>Pracovní doba</dt><dd>Po–Pá 7:30–15:30</dd></div>
         <div><dt>Adresa</dt><dd>Sukova 2598/34<br>301 00 Plzeň, Jižní Předměstí</dd></div>
         <div><dt>IČO</dt><dd>11625724</dd></div>
       </dl>
@@ -295,7 +304,7 @@ footer a{color:#DDE3E8}
       <label>Jméno<input id="f-jmeno" name="jmeno" autocomplete="name" required></label>
       <label>Telefon<input id="f-tel" name="telefon" type="tel" autocomplete="tel" required></label>
       <label class="cela">Kde je potřeba pracovat<input id="f-misto" name="misto" placeholder="Ulice a část Plzně nebo obec"></label>
-      <label class="cela">O co jde<select id="f-typ" name="typ"><option>Porucha nebo oprava</option><option>Nová elektroinstalace</option><option>Rekonstrukce rozvodů</option><option>Revize</option><option>Osvětlení</option><option>Něco jiného</option></select></label>
+      <label class="cela">O co jde<select id="f-typ" name="typ"><option>Porucha nebo oprava</option><option>Nová elektroinstalace</option><option>Rekonstrukce rozvodů</option><option>Revize</option><option>Osvětlení</option><option>Domácí telefon nebo videotelefon</option><option>Něco jiného</option></select></label>
       <label class="cela">Popis<textarea id="f-popis" name="popis" placeholder="Stačí pár vět. Třeba: vypadává jistič v kuchyni, když zapnu troubu."></textarea></label>
       <div class="cela"><button class="btn y" type="submit">Odeslat poptávku</button></div>
       <p class="ok" id="ok" hidden>Tohle je ukázka, takže se poptávka nikam neodeslala. Na hotovém webu vám přijde rovnou do e-mailu.</p>
@@ -314,20 +323,23 @@ footer a{color:#DDE3E8}
 <a class="volat" href="tel:+420603744093"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Zavolat elektrikáři</a>
 
 <img src="https://strankyprovas.cz/track/d.php?s=elektro-dudak" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const SLUZBY=[
  {n:"Elektroinstalace",t:"Rozvody v novostavbách i při rekonstrukci bytu nebo domu. Od návrhu okruhů po zapojení a revizní zprávu."},
- {n:"Opravy a poruchy",t:"Vypadává jistič, nesvítí půlka bytu, jiskří zásuvka. Najdeme příčinu a bezpečně ji odstraníme."},
- {n:"Revize",t:"Výchozí i pravidelné revize elektrických zařízení pro domácnosti, bytové domy a firmy."},
  {n:"Osvětlení",t:"Montáž a výměna svítidel, LED pásky, venkovní světla i osvětlení společných prostor."},
+ {n:"Revize",t:"Výchozí a pravidelné revize elektrických instalací a hromosvodů."},
+ {n:"Opravy a poruchy",t:"Vypadává jistič, nesvítí půlka bytu, jiskří zásuvka. Najdeme příčinu a bezpečně ji odstraníme."},
  {n:"Rozvaděče a jističe",t:"Výměna starých pojistek za jističe, proudové chrániče, přepěťová ochrana a nové rozvaděče."},
- {n:"Zásuvky a vypínače",t:"Přidání, přesun nebo výměna zásuvek a vypínačů, připojení sporáku, bojleru a dalších spotřebičů."}
+ {n:"Zásuvky a vypínače",t:"Přidání, přesun nebo výměna zásuvek a vypínačů, připojení sporáku, bojleru a dalších spotřebičů."},
+ {n:"Domácí telefony a videotelefony",t:"Montáž a opravy systémů domácích telefonů a videotelefonů."},
+ {n:"Revize spotřebičů a nářadí",t:"Revize elektrických spotřebičů a nářadí."}
 ];
 const jistice=[...document.querySelectorAll('.jistic')];
 const okruh=document.getElementById('d-okruh'),nazev=document.getElementById('d-nazev'),text=document.getElementById('d-text');
 function zapni(i){
   jistice.forEach((j,k)=>j.setAttribute('aria-pressed',k===i?'true':'false'));
-  okruh.textContent='Okruh '+(i+1)+' ze '+SLUZBY.length;
+  okruh.textContent='Okruh '+(i+1)+' z '+SLUZBY.length;
   nazev.textContent=SLUZBY[i].n; text.textContent=SLUZBY[i].t;
 }
 jistice.forEach((j,i)=>{j.setAttribute('aria-label',SLUZBY[i].n);j.addEventListener('click',()=>zapni(i));});
@@ -340,6 +352,23 @@ SLUZBY.forEach((s,i)=>{
   const p=document.createElement('p');p.textContent=s.t;
   d.append(o,h,p);seznam.append(d);
 });
+// v menu zůstane podtržená ta část, kde zrovna jste
+const odkazy=[...document.querySelectorAll('.nav a')];
+const oznac=id=>odkazy.forEach(a=>a.classList.toggle('aktivni',a.getAttribute('href')==='#'+id));
+odkazy.forEach(a=>a.addEventListener('click',()=>oznac(a.getAttribute('href').slice(1))));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(z=>{z.forEach(e=>{if(e.isIntersecting)oznac(e.target.id);});},{rootMargin:'-35% 0px -55% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+}
+// mapa: Plzeň a okruh 30 km
+if(window.L){
+  const plzen=[49.7475,13.3776];
+  const mapa=L.map('mapa',{scrollWheelZoom:false}).setView(plzen,10);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:14,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapa);
+  const kruh=L.circle(plzen,{radius:30000,color:'#D0202A',weight:3,fillColor:'#D0202A',fillOpacity:.1}).addTo(mapa);
+  L.circleMarker(plzen,{radius:7,color:'#fff',weight:2,fillColor:'#D0202A',fillOpacity:1}).addTo(mapa).bindTooltip('Elektro Dudák, Sukova 34',{permanent:true,direction:'top',offset:[0,-8]});
+  mapa.fitBounds(L.latLng(plzen).toBounds(60000),{padding:[14,14]});
+}
 document.getElementById('poptavka').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});
 </script>
 </body>
